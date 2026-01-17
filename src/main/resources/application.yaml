@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: langchain4j_ai
+
+server:
+  port: 8080
+
+# 引入相对应的langchain4j-community依赖之后base-url可以不配置
+ai:
+  api-key:
+  model: "glm-4.5-Air"
+#  api-key:
+#  model: "qwen-vl-plus"
+  dashscope-embedding:
+    api-key:
+    model-name: "text-embedding-v4"
+
+map:
+  sse-url:
+  api-key:
+  sse-key:
+
+# 需要引入langchain4j-open-ai-spring-boot-starter依赖，SpringBoot才会自动创建OpenAiChatModel和OpenAiStreamingChatModel的bean
+# 不局限于使用openai的大模型，只要兼容openai的规范的大模型都可以用
+langchain4j:
+  open-ai:
+    streaming-chat-model:
+      api-key:
+      base-url:
+      model-name:
+      log-requests: true
+      log-responses: true
+
+    chat-model:
+      api-key:
+      base-url:
+      model-name:
+      log-requests: true
+      log-responses: true
